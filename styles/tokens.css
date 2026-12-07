@@ -1,0 +1,277 @@
+/* ==========================================================================
+   styles/tokens.css
+   Source of truth: DESIGN.md — Archival PCB Workbench
+   Portal Belajar PSAS Informatika XII — SMA Negeri 1 Madiun (TP 2026/2027)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Segoe UI', -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Modular Type Scale (1.25 Major Third, base 16px) */
+  --text-xs: 0.75rem;      /* 12px - micro labels, table badges */
+  --text-code: 0.8125rem;  /* 13px - code lines, pin indices */
+  --text-sm: 0.875rem;     /* 14px - UI controls, sidebar, metadata */
+  --text-base: 1rem;       /* 16px - body prose */
+  --text-md: 1.25rem;      /* 20px - section subheadings */
+  --text-lg: 1.563rem;     /* 25px - topic headings */
+  --text-xl: 1.953rem;     /* 31px - chapter headings */
+  --text-2xl: 2.441rem;    /* 39px - hero display */
+
+  /* Spacing Scale (4px base) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+  /* Layout Dimensions */
+  --topbar-h: 60px;
+  --sidebar-w: 288px;
+  --content-max: 1080px;
+  --measure: 70ch;
+
+  /* Radius (Committed: max 2 structural values + pill for compact tags) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Motion (Transform & opacity only; ease-out < 300ms) */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 280ms;
+  --duration-drawer: 300ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Light Mode Palette (Hex fallback -> OKLCH override below) */
+  --color-bg: #FAF9F5;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1EFE7;
+  --color-surface-3: #E7E4D9;
+  --color-fg: #172027;
+  --color-muted: #54626D;
+  --color-border: #DBD8CE;
+  --color-border-strong: #B9B5A8;
+
+  /* Primary Accent: PCB Emerald-Teal */
+  --color-accent: #0B6B5B;
+  --color-accent-hover: #08574A;
+  --color-accent-soft: #E2F2EE;
+  --color-accent-border: #9FD4C7;
+  --color-accent-fg: #FCFCFA;
+
+  /* Secondary Accent: Copper-Amber (Arduino hardware & Trik Cepat) */
+  --color-accent-2: #B45309;
+  --color-accent-2-soft: #FBF1DF;
+  --color-accent-2-border: #E8C794;
+  --color-accent-2-ink: #7A3706;
+
+  /* Semantic States */
+  --color-success: #16794B;
+  --color-success-soft: #E3F5EC;
+  --color-success-border: #A3D9BE;
+  --color-success-ink: #0E5635;
+
+  --color-warning: #A36100;
+  --color-warning-soft: #FDF3DC;
+  --color-warning-border: #E8CC8C;
+  --color-warning-ink: #704200;
+
+  --color-error: #BE2C26;
+  --color-error-soft: #FCE7E6;
+  --color-error-border: #E8AEAC;
+  --color-error-ink: #8A1E19;
+
+  /* Dedicated Technical Code Slab (high-contrast dark workbench in both modes) */
+  --color-code-bg: #141D24;
+  --color-code-header: #1B2730;
+  --color-code-border: #2A3945;
+  --color-code-fg: #E9EDF0;
+  --color-code-muted: #8FA1B0;
+  --color-code-kw: #73D2C1;
+  --color-code-fn: #F0BA67;
+  --color-code-num: #F29C85;
+  --color-code-str: #9BD698;
+  --color-code-com: #7B8E9E;
+
+  /* Defined-edge hairline helper */
+  --hairline: 1px solid var(--color-border);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  --scrim: rgba(12, 18, 24, 0.56);
+
+  /* Cross-module Token Aliases (for styles/labs.css and styles/quiz.css) */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface-2: var(--color-surface-2);
+  --surface-alt: var(--color-surface-2);
+  --fg: var(--color-fg);
+  --text: var(--color-fg);
+  --muted: var(--color-muted);
+  --text-muted: var(--color-muted);
+  --border: var(--color-border);
+  --border-color: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-soft: var(--color-accent-soft);
+  --accent-fg: var(--color-accent-fg);
+  --accent-2: var(--color-accent-2);
+  --accent-2-soft: var(--color-accent-2-soft);
+  --copper: var(--color-accent-2);
+  --success: var(--color-success);
+  --success-soft: var(--color-success-soft);
+  --warning: var(--color-warning);
+  --warning-soft: var(--color-warning-soft);
+  --error: var(--color-error);
+  --error-soft: var(--color-error-soft);
+  --danger: var(--color-error);
+  --danger-soft: var(--color-error-soft);
+  --code-bg: var(--color-code-bg);
+  --code-fg: var(--color-code-fg);
+  --radius: var(--radius-md);
+}
+
+/* Precision OKLCH Color Overrides (Modern Browsers) */
+@supports (color: oklch(0.5 0.1 180)) {
+  :root {
+    --color-bg: oklch(0.98 0.006 95);
+    --color-surface: oklch(0.996 0.002 95);
+    --color-surface-2: oklch(0.952 0.008 92);
+    --color-surface-3: oklch(0.920 0.010 92);
+    --color-fg: oklch(0.22 0.016 235);
+    --color-muted: oklch(0.47 0.014 235);
+    --color-border: oklch(0.865 0.010 95);
+    --color-border-strong: oklch(0.755 0.012 95);
+
+    --color-accent: oklch(0.46 0.095 173);
+    --color-accent-hover: oklch(0.40 0.090 173);
+    --color-accent-soft: oklch(0.942 0.024 173);
+    --color-accent-border: oklch(0.82 0.055 173);
+    --color-accent-fg: oklch(0.99 0.002 95);
+
+    --color-accent-2: oklch(0.54 0.135 55);
+    --color-accent-2-soft: oklch(0.955 0.026 76);
+    --color-accent-2-border: oklch(0.83 0.068 70);
+    --color-accent-2-ink: oklch(0.38 0.10 52);
+
+    --color-success: oklch(0.48 0.12 152);
+    --color-success-soft: oklch(0.948 0.028 152);
+    --color-success-border: oklch(0.82 0.068 152);
+    --color-success-ink: oklch(0.36 0.095 152);
+
+    --color-warning: oklch(0.56 0.135 72);
+    --color-warning-soft: oklch(0.958 0.032 82);
+    --color-warning-border: oklch(0.84 0.075 78);
+    --color-warning-ink: oklch(0.40 0.10 68);
+
+    --color-error: oklch(0.51 0.165 25);
+    --color-error-soft: oklch(0.948 0.024 24);
+    --color-error-border: oklch(0.80 0.075 24);
+    --color-error-ink: oklch(0.39 0.13 25);
+
+    --color-code-bg: oklch(0.20 0.016 235);
+    --color-code-header: oklch(0.24 0.016 235);
+    --color-code-border: oklch(0.32 0.016 235);
+    --color-code-fg: oklch(0.935 0.008 95);
+    --color-code-muted: oklch(0.68 0.014 230);
+  }
+}
+
+/* ==========================================================================
+   Designed Blueprint-Slate Dark Mode (Elevation via lightness, no neon glow)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #10171E;
+  --color-surface: #17212A;
+  --color-surface-2: #1F2B36;
+  --color-surface-3: #263441;
+  --color-fg: #ECEAE3;
+  --color-muted: #9BA8B4;
+  --color-border: #2D3B48;
+  --color-border-strong: #445565;
+
+  --color-accent: #4CB8A5;
+  --color-accent-hover: #67C9B7;
+  --color-accent-soft: #16332F;
+  --color-accent-border: #285C53;
+  --color-accent-fg: #081714;
+
+  --color-accent-2: #E2A24B;
+  --color-accent-2-soft: #2D2216;
+  --color-accent-2-border: #5E4323;
+  --color-accent-2-ink: #F3CB8B;
+
+  --color-success: #4EC486;
+  --color-success-soft: #153024;
+  --color-success-border: #265942;
+  --color-success-ink: #8CE0B3;
+
+  --color-warning: #E5B049;
+  --color-warning-soft: #302614;
+  --color-warning-border: #5D4921;
+  --color-warning-ink: #F4CE82;
+
+  --color-error: #EC736C;
+  --color-error-soft: #331B1B;
+  --color-error-border: #663331;
+  --color-error-ink: #F6A8A3;
+
+  --color-code-bg: #0C1218;
+  --color-code-header: #131C24;
+  --color-code-border: #263441;
+  --scrim: rgba(4, 8, 12, 0.72);
+}
+
+@supports (color: oklch(0.5 0.1 180)) {
+  [data-theme="dark"] {
+    --color-bg: oklch(0.165 0.016 235);
+    --color-surface: oklch(0.205 0.016 235);
+    --color-surface-2: oklch(0.245 0.016 235);
+    --color-surface-3: oklch(0.285 0.016 235);
+    --color-fg: oklch(0.935 0.008 95);
+    --color-muted: oklch(0.715 0.012 230);
+    --color-border: oklch(0.315 0.016 235);
+    --color-border-strong: oklch(0.42 0.018 235);
+
+    --color-accent: oklch(0.69 0.10 173);
+    --color-accent-hover: oklch(0.75 0.10 173);
+    --color-accent-soft: oklch(0.25 0.036 173);
+    --color-accent-border: oklch(0.39 0.055 173);
+    --color-accent-fg: oklch(0.14 0.018 175);
+
+    --color-accent-2: oklch(0.75 0.115 68);
+    --color-accent-2-soft: oklch(0.24 0.030 62);
+    --color-accent-2-border: oklch(0.41 0.060 62);
+    --color-accent-2-ink: oklch(0.86 0.08 72);
+
+    --color-success: oklch(0.70 0.12 152);
+    --color-success-soft: oklch(0.24 0.035 152);
+    --color-success-border: oklch(0.40 0.065 152);
+    --color-success-ink: oklch(0.84 0.085 152);
+
+    --color-warning: oklch(0.76 0.12 78);
+    --color-warning-soft: oklch(0.25 0.032 76);
+    --color-warning-border: oklch(0.42 0.065 76);
+    --color-warning-ink: oklch(0.87 0.085 80);
+
+    --color-error: oklch(0.69 0.145 24);
+    --color-error-soft: oklch(0.24 0.042 24);
+    --color-error-border: oklch(0.41 0.085 24);
+    --color-error-ink: oklch(0.84 0.09 24);
+
+    --color-code-bg: oklch(0.135 0.015 235);
+    --color-code-header: oklch(0.18 0.016 235);
+    --color-code-border: oklch(0.285 0.016 235);
+  }
+}
